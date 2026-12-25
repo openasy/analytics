@@ -1,6 +1,7 @@
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { DatabaseSync } from "node:sqlite";
+import { backupBeforeUpgrade } from "@openasy/auth";
 import { channelOf } from "./channels.ts";
 
 type Migration = string | ((db: DatabaseSync) => void);
@@ -315,6 +316,7 @@ export function openDb(path: string, { until = MIGRATIONS.length }: { until?: nu
   db.exec("CREATE TABLE IF NOT EXISTS schema_migrations (version INTEGER PRIMARY KEY, applied_at TEXT NOT NULL)");
   const row = db.prepare("SELECT COALESCE(MAX(version), 0) AS v FROM schema_migrations").get() as { v: number };
   // `until` is for tests of a migration: the database as an older release left it.
+  if (row.v > 0 && row.v < Math.min(until, MIGRATIONS.length)) backupBeforeUpgrade(db);
   for (let v = row.v; v < Math.min(until, MIGRATIONS.length); v++) {
     db.exec("BEGIN");
     try {

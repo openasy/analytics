@@ -291,6 +291,8 @@ and with your backups.
 | `ANALYTICS_CONFIG` | `/config/analytics.yaml` | The sites file |
 | `ANALYTICS_RATE_LIMIT` | `6000` | Events a minute a site may send, unless the file gives it its own. Over it: 429 with `Retry-After` |
 | `OPENASY_PRODUCTS` | | The install's other OpenAsy products, for the product switcher. Give every product the same value |
+| `OPENASY_BACKUP_DIR` | `backups/` next to the database | Where the encrypted copies of the database go, one a day and one before each upgrade. Better on another disk; [how to restore one](https://github.com/openasy/auth#backups) |
+| `OPENASY_BACKUP_KEEP` | `7,4,12` | How many daily, weekly and monthly copies to keep, or `off` |
 | `ANALYTICS_SECRETS_KEY_FILE` | `/run/secrets/openasy-kek` | 32-byte key-encryption key |
 | `ANALYTICS_DB` | `/data/analytics.db` | SQLite file (WAL), on the `/data` volume |
 | `ANALYTICS_METRICS_PORT` | | Serve `/metrics` on this port only (ADR 0026) |

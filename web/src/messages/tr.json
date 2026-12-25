@@ -15,6 +15,8 @@
     "members": "Üyeler",
     "signIn": "Giriş",
     "apiTokens": "API anahtarları",
+    "auditLog": "Denetim kaydı",
+    "backups": "Yedekler",
     "account": "Hesap",
     "ecommerce": "E-ticaret",
     "retention": "Elde tutma",
@@ -752,7 +754,11 @@
     "signin": "Giriş",
     "signinDetail": "İnsanların giriş yapabileceği kimlik sağlayıcıları (OpenAsy Identity, Keycloak ya da Microsoft Entra ID gibi) ve gruplarından hangisinin hangi rolü verdiği.",
     "tokens": "API anahtarları",
-    "tokensDetail": "Betikler için. Her anahtarın bir rolü ve bitiş tarihi vardır; gizli değer bir kez gösterilir."
+    "tokensDetail": "Betikler için. Her anahtarın bir rolü ve bitiş tarihi vardır; gizli değer bir kez gösterilir.",
+    "audit-log": "Denetim kaydı",
+    "audit-logDetail": "Kim ne yaptı ve ne reddedildi.",
+    "backups": "Yedekler",
+    "backupsDetail": "Bu ürünün veritabanı kopyaları ve geri yükleme."
   },
   "search": {
     "site": "Site",

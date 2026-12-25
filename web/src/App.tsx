@@ -22,13 +22,25 @@ import {
   type Column,
   type ProductId,
 } from "@openasy/ui";
-import { AccountSettings, AuthGate, MembersSettings, SignInSettings, TokensSettings, useAccountMenu, useAuth, useInstallBrand } from "@openasy/auth/react";
+import {
+  AccountSettings,
+  AuditLog,
+  AuthGate,
+  BackupsSettings,
+  MembersSettings,
+  SignInSettings,
+  TokensSettings,
+  useAccountMenu,
+  useAuth,
+  useInstallBrand,
+} from "@openasy/auth/react";
 import colophon from "virtual:openasy-colophon";
 import {
   Activity,
-  Clock,
-  Download,
   CirclePlay,
+  Clock,
+  DatabaseBackup,
+  Download,
   Eye,
   FileCode,
   Flame,
@@ -39,17 +51,18 @@ import {
   LogIn,
   LogOut,
   MousePointerClick,
+  Repeat,
+  Route as RouteIcon,
+  ScrollText,
+  Search,
+  Send,
   Share2,
+  ShoppingCart,
   Target,
   Trash2,
   UserCog,
   UserRound,
   Users,
-  Route as RouteIcon,
-  Repeat,
-  Search,
-  Send,
-  ShoppingCart,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AcquisitionPage } from "./acquisition.tsx";
@@ -87,6 +100,8 @@ const PAGES = [
   "members",
   "signin",
   "tokens",
+  "audit-log",
+  "backups",
   "about",
 ] as const;
 type Page = "overview" | (typeof PAGES)[number];
@@ -528,7 +543,7 @@ openasy.consent(false);                       // stops, and deletes what was kep
 }
 
 /** Account, Members, Sign-in and API tokens: the screens come from @openasy/auth. */
-function SettingsPage({ page }: { page: "account" | "members" | "signin" | "tokens" }) {
+function SettingsPage({ page }: { page: "account" | "members" | "signin" | "tokens" | "audit-log" | "backups" }) {
   const t = useT();
   const { signOut, can } = useAuth();
   if (page !== "account" && !can("admin")) return <EmptyState title={t("settings.adminsOnly")}>{t("settings.askAnAdmin")}</EmptyState>;
@@ -545,7 +560,19 @@ function SettingsPage({ page }: { page: "account" | "members" | "signin" | "toke
           )
         }
       />
-      {page === "account" ? <AccountSettings /> : page === "members" ? <MembersSettings /> : page === "signin" ? <SignInSettings /> : <TokensSettings />}
+      {page === "account" ? (
+        <AccountSettings />
+      ) : page === "members" ? (
+        <MembersSettings />
+      ) : page === "signin" ? (
+        <SignInSettings />
+      ) : page === "tokens" ? (
+        <TokensSettings />
+      ) : page === "audit-log" ? (
+        <AuditLog />
+      ) : (
+        <BackupsSettings />
+      )}
     </>
   );
 }
@@ -615,6 +642,8 @@ function Product() {
           { id: "members", label: msg("nav.members"), icon: UserCog },
           { id: "signin", label: msg("nav.signIn"), icon: LogIn },
           { id: "tokens", label: msg("nav.apiTokens"), icon: KeyRound },
+          { id: "audit-log", label: msg("nav.auditLog"), icon: ScrollText },
+          { id: "backups", label: msg("nav.backups"), icon: DatabaseBackup },
         ]
       : []),
     { id: "account", label: msg("nav.account"), icon: UserRound },
@@ -692,7 +721,12 @@ function Product() {
           <SitesPage sites={list} summary={summary} />
         ) : route.page === "settings" ? (
           <SettingsFilePage sites={list} summary={summary} />
-        ) : route.page === "account" || route.page === "members" || route.page === "signin" || route.page === "tokens" ? (
+        ) : route.page === "account" ||
+          route.page === "members" ||
+          route.page === "signin" ||
+          route.page === "tokens" ||
+          route.page === "audit-log" ||
+          route.page === "backups" ? (
           <SettingsPage page={route.page} />
         ) : (
           <SetupPage summary={summary} />

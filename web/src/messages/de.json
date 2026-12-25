@@ -15,6 +15,8 @@
     "members": "Mitglieder",
     "signIn": "Anmeldung",
     "apiTokens": "API-Tokens",
+    "auditLog": "Audit-Protokoll",
+    "backups": "Sicherungen",
     "account": "Konto",
     "ecommerce": "E-Commerce",
     "retention": "Bindung",
@@ -752,7 +754,11 @@
     "signin": "Anmeldung",
     "signinDetail": "Identitätsanbieter, mit denen man sich anmelden kann, etwa OpenAsy Identity, Keycloak oder Microsoft Entra ID, und welche ihrer Gruppen welche Rolle geben.",
     "tokens": "API-Tokens",
-    "tokensDetail": "Für Skripte. Jedes Token hat eine Rolle und ein Ablaufdatum; das Geheimnis wird einmal angezeigt."
+    "tokensDetail": "Für Skripte. Jedes Token hat eine Rolle und ein Ablaufdatum; das Geheimnis wird einmal angezeigt.",
+    "audit-log": "Audit-Protokoll",
+    "audit-logDetail": "Wer was getan hat und was abgelehnt wurde.",
+    "backups": "Sicherungen",
+    "backupsDetail": "Kopien der Datenbank dieses Produkts und wie man eine wiederherstellt."
   },
   "search": {
     "site": "Website",
